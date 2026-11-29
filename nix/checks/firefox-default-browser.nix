@@ -24,7 +24,9 @@
           section == "[Default Applications]" && $0 == "x-scheme-handler/https=firefox.desktop" { https = 1 }
           section == "[Default Applications]" && $0 == "x-scheme-handler/http=firefox.desktop" { http = 1 }
           section == "[Default Applications]" && $0 == "text/html=firefox.desktop" { html = 1 }
-          END { exit !(https && http && html) }
+          section == "[Default Applications]" && $0 == "x-scheme-handler/about=firefox.desktop" { about = 1 }
+          section == "[Default Applications]" && $0 == "x-scheme-handler/unknown=firefox.desktop" { unknown = 1 }
+          END { exit !(https && http && html && about && unknown) }
         ' ${mimeapps}
         touch $out
       '';
