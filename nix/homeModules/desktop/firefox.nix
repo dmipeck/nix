@@ -100,6 +100,9 @@ in
         BROWSER = "firefox";
       };
 
-      xdg.mimeApps.associations.added = xdgAssociations;
+      xdg.mimeApps = {
+        enable = true;
+        defaultApplications = xdgAssociations;
+      };
     };
 }
